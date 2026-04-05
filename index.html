@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khám Phá Vũ Trụ 3D - NASA Style</title>
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="cinematic-intro">
+        <div id="loading-text" class="spinner-container">
+            <div class="loader"></div>
+            <p>Đang kết nối tín hiệu vũ trụ...</p>
+        </div>
+
+        <div class="intro-content">
+            <h2 id="intro-text-1" class="cinematic-text">Vũ trụ chứa đựng hàng tỷ bí ẩn...</h2>
+            <h2 id="intro-text-2" class="cinematic-text">...và bạn sắp trở thành một phần của nó.</h2>
+            <button id="start-journey-btn" class="glow-button cinematic-btn" onclick="startJourney()">Bắt Đầu Khám Phá</button>
+        </div>
+    </div>   
+
+    <div id="stars-container"></div>
+
+    <nav id="navbar" class="glass-nav">
+        <a href="#" class="logo glow-text">🚀 Vũ Trụ Vô Tận</a>
+        <a href="story.html" style="color: #ffaa00; font-weight: bold; text-shadow: 0 0 10px #ffaa00;">🌟 Chế Độ Cốt Truyện</a>
+        <ul class="nav-links">
+            <li><a href="#gioi-thieu">Giới thiệu</a></li>
+            <li><a href="#hanh-tinh">Hành tinh</a></li>
+            <li><a href="#sa-ban-3d" class="nav-3d-link">Hệ Mặt Trời 3D</a></li>
+            <li><a href="#tinh-van">Tinh vân</a></li>
+            <li><a href="#deep-space">Vũ trụ sâu</a></li>
+            <li><a href="#about-project" style="color: #ffd700;">Dự án</a></li>
+        </ul>
+    </nav>
+
+    <header id="gioi-thieu" class="parallax-hero">
+        <div class="parallax-layer layer-sky"></div>
+        <div class="parallax-layer layer-milky-way"></div>
+
+        <div class="parallax-layer layer-mountains-back"></div>
+        <div class="parallax-layer layer-mountains-mid"></div>
+        <div class="parallax-layer layer-mountains-front"></div>
+
+        <div class="parallax-layer layer-hill">
+            <div class="telescope-wrapper">
+                <div class="yellow-rock"></div>
+                <svg class="telescope-svg" viewBox="0 0 100 100">
+                    <line x1="50" y1="45" x2="35" y2="85" stroke="#718c9e" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="50" y1="45" x2="65" y2="85" stroke="#718c9e" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="50" y1="45" x2="50" y2="85" stroke="#506675" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="39" y1="65" x2="61" y2="65" stroke="#506675" stroke-width="2"/> 
+                    <path d="M30 60 L70 30" stroke="#f0b90b" stroke-width="12" stroke-linecap="butt"/>
+                    <path d="M25 64 L35 56" stroke="#fff" stroke-width="14" stroke-linecap="butt"/>
+                    <path d="M65 34 L75 26" stroke="#0b1b3d" stroke-width="16" stroke-linecap="butt"/>
+                    <circle cx="50" cy="45" r="5" fill="#fff"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="hero-text-box" data-aos="zoom-in" data-aos-duration="1500">
+            <h1 class="neon-title">Khám Phá Vũ Trụ</h1>
+            <p>Khám phá trọn vẹn 8 hành tinh trong Hệ Mặt Trời và những tinh vân rực rỡ nhất. Nhấp vào từng thiên thể để xem thông tin và trải nghiệm mô hình 3D thực tế.</p>
+        </div>
+
+        <a href="#hanh-tinh" class="scroll-indicator">
+            <span class="scroll-text">scroll down</span>
+            <div class="scroll-arrow">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="8 12 12 16 16 12"></polyline>
+                    <line x1="12" y1="8" x2="12" y2="16"></line>
+                </svg>
+            </div>
+        </a>
+    </header>
+
+    <section id="hanh-tinh" class="section">
+        <h2 class="section-title">Hệ Mặt Trời (Solar System)</h2>
+        <div class="grid">
+            <div class="planet-card" data-aos="fade-up" data-aos-delay="100">
+                <img src="https://tinhvan.net/wp-content/uploads/2020/09/sao-thu%CC%89y-11.jpg" alt="Sao Thủy">
+                <h3>Sao Thủy</h3>
+                <button onclick="flyToPlanet('mercury')">Xem trên Sa Bàn 3D</button>
+            </div>
+            <div class="planet-card" data-aos="fade-up" data-aos-delay="200">
+                <img src="https://genk.mediacdn.vn/139269124445442048/2023/10/12/1920x1080-16970774498121034588763.jpg" alt="Sao Kim">
+                <h3>Sao Kim</h3>
+                <button onclick="flyToPlanet('venus')">Xem trên Sa Bàn 3D</button>
+            </div>
+            <div class="planet-card" data-aos="fade-up" data-aos-delay="300">
+                <img src="https://cdn.pixabay.com/video/2019/08/15/26070-357512237_tiny.jpg" alt="Trái Đất">
+                <h3>Trái Đất</h3>
+                <button onclick="flyToPlanet('earth')">Xem trên Sa Bàn 3D</button>
+            </div>
+            <div class="planet-card" data-aos="fade-up" data-aos-delay="400">
+                <img src="https://sohanews.sohacdn.com/2016/803945-1474210327368.jpg" alt="Sao Hỏa">
+                <h3>Sao Hỏa</h3>
+                <button onclick="flyToPlanet('mars')">Xem trên Sa Bàn 3D</button>
+            </div>
+            <div class="planet-card" data-aos="fade-up" data-aos-delay="100">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/5a/Jupiter_by_Cassini-Huygens.jpg" alt="Sao Mộc">
+                <h3>Sao Mộc</h3>
+                <button onclick="flyToPlanet('jupiter')">Xem trên Sa Bàn 3D</button>
+            </div>
+            <div class="planet-card" data-aos="fade-up" data-aos-delay="200">
+                <img src="https://cdn2.fptshop.com.vn/unsafe/1920x0/filters:format(webp):quality(75)/saturn_la_sao_gi_57a3a2945a.jpg" alt="Sao Thổ">
+                <h3>Sao Thổ</h3>
+                <button onclick="flyToPlanet('saturn')">Xem trên Sa Bàn 3D</button>
+            </div>
+            <div class="planet-card" data-aos="fade-up" data-aos-delay="300">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/3/3d/Uranus2.jpg" alt="Sao Thiên Vương">
+                <h3>Sao Thiên Vương</h3>
+                <button onclick="flyToPlanet('uranus')">Xem trên Sa Bàn 3D</button>
+            </div>
+            <div class="planet-card" data-aos="fade-up" data-aos-delay="400">
+                <img src="https://e.khoahoc.tv/photos/image/2018/11/28/sao-hai-vuong.jpg" alt="Sao Hải Vương">
+                <h3>Sao Hải Vương</h3>
+                <button onclick="flyToPlanet('neptune')">Xem trên Sa Bàn 3D</button>
+            </div>
+            <div class="planet-card" data-aos="fade-up" data-aos-delay="100">
+                <img src="https://images.pexels.com/photos/28164937/pexels-photo-28164937.jpeg?cs=srgb&dl=pexels-joe-valdes-2213857-28164937.jpg&fm=jpg" alt="Mặt Trời">
+                <h3>Mặt Trời</h3>
+                <button onclick="flyToPlanet('sun')">Xem trên Sa Bàn 3D</button>
+            </div>
+            <div class="planet-card" data-aos="fade-up" data-aos-delay="200">
+                <img src="https://images.pexels.com/photos/47367/full-moon-moon-bright-sky-47367.jpeg?cs=srgb&dl=pexels-pixabay-47367.jpg&fm=jpg" alt="Mặt Trăng">
+                <h3>Mặt Trăng</h3>
+                <button onclick="flyToPlanet('moon')">Xem trên Sa Bàn 3D</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="sa-ban-3d" class="section">
+        <div class="three-container-wrapper glass-card">
+            <h2 class="neon-subtitle">✨ Sa Bàn Hệ Mặt Trời</h2>
+            <div style="position: relative; width: 100%; height: 70vh; margin: 0 auto;">
+                <div id="threejs-container" class="glass-canvas"></div>
+                
+                <div id="info-panel-3d" class="glass-panel hidden">
+                    <h3 id="info-title-3d" class="glow-text">Tên Hành Tinh</h3>
+                    <p id="info-desc-3d" class="short-desc">Mô tả ngắn...</p>
+                    <div class="fact-grid">
+                        <div><span class="icon">🪐</span> <b>Phân loại:</b> <span id="info-type-3d"></span></div>
+                        <div><span class="icon">📏</span> <b>Kích thước:</b> <span id="info-size-3d"></span></div>
+                        <div><span class="icon">🚀</span> <b>Khoảng cách:</b> <span id="info-dist-3d"></span></div>
+                    </div>
+                    <div class="fun-fact-box">
+                        <strong>🧠 Fun Fact:</strong> <span id="info-fun-3d"></span>
+                    </div>
+                    <button class="glow-button" onclick="zoomToGalaxy()" style="margin-left: 10px; background: #e3000f; border-color: #e3000f;">Bay ra Ngân Hà</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tinh-van" class="section">
+        <h2 class="section-title">Tinh Vân (Nebulae)</h2>
+        <div class="grid">
+            <div class="planet-card" data-aos="fade-up" data-aos-delay="100">
+                <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800&q=80" alt="Tinh vân Lạp Hộ">
+                <h3>Tinh Vân Lạp Hộ</h3>
+                <button onclick="openModal('orion')">Hồ sơ dữ liệu</button>
+            </div>
+            <div class="planet-card" data-aos="fade-up" data-aos-delay="200">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/00/Crab_Nebula.jpg" alt="Tinh vân Cua">
+                <h3>Tinh Vân Cua</h3>
+                <button onclick="openModal('crab')">Hồ sơ dữ liệu</button>
+            </div>
+            <div class="planet-card" data-aos="fade-up" data-aos-delay="300">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b1/NGC7293_%282004%29.jpg" alt="Tinh vân Mắt Chúa">
+                <h3>Tinh Vân Helix</h3>
+                <button onclick="openModal('helix')">Hồ sơ dữ liệu</button>
+            </div>
+            <div class="planet-card" data-aos="fade-up" data-aos-delay="400">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/68/Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg" alt="Cột trụ sáng tạo">
+                <h3>Cột Trụ Sáng Tạo</h3>
+                <button onclick="openModal('pillars')">Hồ sơ dữ liệu</button>
+            </div>
+            <div class="planet-card" data-aos="fade-up" data-aos-delay="100">
+                <img src="Images/tinh vân thuyền đế (Carina Nebula).png" alt="Tinh vân Thuyền Để">
+                <h3>Tinh Vân Thuyền Để</h3>
+                <button onclick="openModal('carina')">Hồ sơ dữ liệu</button>
+            </div>
+            <div class="planet-card" data-aos="fade-up" data-aos-delay="200">
+                <img src="Images/Tinh vân Hồ Điệp (NGC 6302).jpg" alt="Tinh vân Hồ Điệp">
+                <h3>Tinh Vân Hồ Điệp</h3>
+                <button onclick="openModal('butterfly')">Hồ sơ dữ liệu</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="deep-space" class="section" style="margin-top: 100px; overflow: hidden;">
+        <div class="space-banner" style="background-image: url('https://www.shutterstock.com/shutterstock/videos/3802627261/thumb/1.jpg?ip=x480');">
+            <div class="banner-overlay"></div>
+            <div class="banner-content" data-aos="fade-right">
+                <h2>NGOẠI HÀNH TINH (EXOPLANET)</h2>
+                <p>Những thế giới xa xôi quay quanh một ngôi sao khác ngoài Mặt Trời của chúng ta.</p>
+                <div class="banner-btns">
+                    <button onclick="openModal('exoplanet')">MỞ HỒ SƠ</button>
+                </div>
+            </div>
+        </div>
+        <div class="space-banner" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/c/c5/M101_hires_STScI-PRC2006-10a.jpg');">
+            <div class="banner-overlay" style="background: linear-gradient(-90deg, rgba(20, 5, 10, 0.9) 0%, rgba(20, 5, 10, 0.2) 100%);"></div>
+            <div class="banner-content" data-aos="fade-left" style="margin-left: auto; text-align: right;">
+                <h2>THIÊN HÀ XOẮN ỐC</h2>
+                <p>Cấu trúc vĩ đại chứa hàng tỷ ngôi sao, khí bụi và hố đen khổng lồ ở trung tâm.</p>
+                <div class="banner-btns">
+                    <button onclick="openModal('galaxy')">MỞ HỒ SƠ</button>
+                </div>
+            </div>
+        </div>
+        <div class="space-banner" style="background-image: url('Images/lỗ đen vũ trụ.jpg');">
+            <div class="banner-overlay"></div>
+            <div class="banner-content" data-aos="fade-right">
+                <h2>LỖ ĐEN VŨ TRỤ (BLACK HOLE)</h2>
+                <p>Vùng không thời gian có lực hấp dẫn mạnh đến mức cắn nuốt cả ánh sáng.</p>
+                <div class="banner-btns">
+                    <button onclick="openModal('blackhole')">MỞ HỒ SƠ</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about-project" class="section" style="margin-top: 50px; margin-bottom: 50px;">
+        <h2 class="section-title">Người Làm</h2>
+        
+        <div class="about-container" data-aos="zoom-in" data-aos-duration="1000">
+            <div class="nasa-id-card glass-card">
+                <div class="id-header">
+                    <span class="nasa-logo">NASA</span>
+                    <span class="id-title">CREW MEMBER</span>
+                </div>
+                <div class="id-body">
+                    <div class="avatar-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3242/3242212.png" alt="Avatar">
+                    </div>
+                    <div class="info-box">
+                        <h3>Lê Trọng Phúc</h3>
+                        <p class="role">Lớp 11</p>
+                        <hr class="id-divider">
+                        <p class="mission"><b>Mục tiêu:</b> Ứng dụng công nghệ không gian 3D vào giáo dục thiên văn học, mang lại trải nghiệm tương tác trực quan.</p>
+                        <p class="tech-title"><b>Công nghệ cốt lõi:</b></p>
+                        <div class="tech-tags">
+                            <span>HTML/CSS/JS</span>
+                            <span class="highlight-tag">Three.js (3D)</span>
+                            <span>AOS Animation</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div id="planetModal" class="modal">
+        <div class="modal-content glass-card">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modal-title" class="glow-text">Tên</h2>
+            <img id="modal-img" src="" alt="">
+            <p id="modal-desc" class="short-desc">Mô tả chi tiết...</p>
+            <div class="fact-grid">
+                <div><span class="icon">🪐</span> <b>Phân loại:</b> <span id="modal-type"></span></div>
+                <div><span class="icon">📏</span> <b>Kích thước:</b> <span id="modal-size"></span></div>
+                <div><span class="icon">🚀</span> <b>Khoảng cách:</b> <span id="modal-dist"></span></div>
+            </div>
+            <div class="fun-fact-box">
+                <strong>🧠 Fun Fact:</strong> <span id="modal-fun"></span>
+            </div>
+        </div>
+    </div>
+
+    <div id="ai-chat-toggle" onclick="toggleChat()">
+        <img src="https://cdn-icons-png.flaticon.com/512/11865/11865313.png" alt="AI" width="30">
+    </div>
+    <div id="ai-chat-window" class="glass-card hidden-chat">
+        <div class="chat-header">
+            <div class="header-info">
+                <img src="https://cdn-icons-png.flaticon.com/512/11865/11865313.png" alt="AstroBot" width="25">
+                <span><b>AstroBot</b> - Trợ lý Vũ trụ</span>
+            </div>
+            <span class="close-chat" onclick="toggleChat()">✖</span>
+        </div>
+        
+        <div class="chat-body" id="chat-body">
+            <div class="message bot-msg">
+                Xin chào Chỉ huy Phúc! Tôi là AstroBot. Bạn muốn hỏi gì về Hệ Mặt Trời, Hố đen hay Tinh vân không? 🚀
+            </div>
+        </div>
+
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Hỏi tôi về vũ trụ..." onkeypress="handleEnter(event)">
+            <button onclick="sendMessage()">Gửi</button>
+        </div>
+    </div>
+
+    <div id="observer-hud" class="hidden-hud">
+        <div class="hud-border">
+            <div class="hud-header">
+                <span class="hud-target-lock">TARGET LOCKED</span>
+                <h3 id="hud-planet-name">TÊN HÀNH TINH</h3>
+            </div>
+            
+            <div class="hud-body">
+                <div class="hud-info-box">
+                    <p><span>PHÂN LOẠI:</span> <span id="hud-type" class="hud-data">...</span></p>
+                    <p><span>KÍCH THƯỚC:</span> <span id="hud-size" class="hud-data">...</span></p>
+                    <p><span>KHOẢNG CÁCH:</span> <span id="hud-dist" class="hud-data">...</span></p>
+                </div>
+                <p id="hud-desc" class="hud-desc">...</p>
+            </div>
+
+            <div class="hud-actions">
+                <button id="btn-scan" class="cyber-btn" onclick="toggleScanMode()">QUÉT CẤU TRÚC 🔬</button>
+                <button class="cyber-btn btn-close" onclick="closeObserverMode()">ĐÓNG [X]</button>
+            </div>
+            
+            <div id="scan-layer" class="hidden-scan">
+                <h4 class="scan-title">SƠ ĐỒ THÀNH PHẦN (COMPOSITION)</h4>
+                <ul id="scan-details">
+                    </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="easter-egg-screen">
+        <div class="ee-quote-block">
+            <h2 id="ee-text-1-en" class="stardust-text">"We are made of stardust."</h2>
+            <p id="ee-text-1-vn" class="stardust-text-vn">"Chúng ta được định hình từ tro tàn của những vì sao."</p>
+        </div>
+        <div class="ee-quote-block" style="margin-top: 40px;">
+            <h2 id="ee-text-2-en" class="stardust-text highlight">You are part of this universe.</h2>
+            <p id="ee-text-2-vn" class="stardust-text-vn highlight-vn">Và bạn, là một mảnh ghép của vũ trụ bao la này.</p>
+        </div>
+        
+        <audio id="ee-sound">
+            <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2ba7654ed7.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+    
+    <script src="script.js"></script>
+    
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>AOS.init({ duration: 800, once: true, offset: 100 });</script>
+</body>
+</html>
